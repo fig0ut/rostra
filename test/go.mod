@@ -7,6 +7,7 @@ require github.com/fig0ut/rostra v0.0.0
 replace github.com/fig0ut/rostra => ../
 
 require (
+	github.com/cloudflare/circl v1.6.5 // indirect
 	github.com/coder/websocket v1.8.15
 	github.com/docker/docker v27.3.1+incompatible
 	github.com/docker/go-connections v0.5.0
@@ -191,3 +192,5 @@ require (
 	lukechampine.com/blake3 v1.3.0 // indirect
 	zombiezen.com/go/capnproto2 v2.18.2+incompatible // indirect
 )
+
+replace github.com/metacubex/utls => github.com/fig0ut/utls v0.0.0-20261118104121-40341260b06a

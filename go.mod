@@ -6,6 +6,7 @@ require (
 	filippo.io/age v1.3.1
 	github.com/caddyserver/certmagic v0.25.3-0.20260421143802-60d9d8b415d6
 	github.com/caddyserver/zerossl v0.1.5
+	github.com/cloudflare/circl v1.6.5
 	github.com/coder/websocket v1.8.15
 	github.com/creack/pty v1.1.24
 	github.com/cretz/bine v0.2.0
@@ -180,3 +181,5 @@ require (
 )
 
 tool github.com/sagernet/sing-ffi/cmd/sing-ffi
+
+replace github.com/metacubex/utls => github.com/fig0ut/utls v0.0.0-20261118104121-40341260b06a
