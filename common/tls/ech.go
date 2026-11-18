@@ -176,6 +176,9 @@ func (s *ECHClientConfig) loadECHConfigList(ctx context.Context) ([]byte, error)
 	if time.Now().Before(cachedEntry.expireAt) {
 		return cachedEntry.configList, nil
 	}
+	if s.dnsRouter == nil {
+		return nil, E.New("DNS router is required to fetch ECH config list")
+	}
 	queryOptions, err := dialer.NewDNSQueryOptions(s.ctx, s.domainResolver, true)
 	if err != nil {
 		if s.domainResolver == nil || s.domainResolver.Server == "" {
