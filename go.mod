@@ -182,4 +182,4 @@ require (
 
 tool github.com/sagernet/sing-ffi/cmd/sing-ffi
 
-replace github.com/metacubex/utls => github.com/fig0ut/utls v0.0.0-20261118104121-40341260b06a
+replace github.com/metacubex/utls => github.com/fig0ut/utls v0.0.0-20261118104121-76aebb5c7a66
