@@ -2,7 +2,9 @@ package route
 
 import (
 	"context"
+	"maps"
 	"slices"
+	"strconv"
 	"sync/atomic"
 
 	"github.com/sagernet/sing-box/adapter"
@@ -24,7 +26,8 @@ type ReferenceManager struct {
 	dnsRules               []option.DNSRule
 	staticOutbounds        []string
 	staticTransports       []string
-	domainResolvers        map[string]string
+	endpointResolvers      map[string]string
+	domainResolvers        atomic.Pointer[map[string]string]
 	subscriber             *observable.Subscriber[struct{}]
 	pauseManager           pause.Manager
 	devicePaused           atomic.Bool
@@ -41,17 +44,15 @@ func NewReferenceManager(ctx context.Context, logger log.ContextLogger, options 
 		staticOutbounds = append(staticOutbounds, options.NTP.Detour)
 		staticTransports = append(staticTransports, domainResolverServer(options.NTP.DialerOptions))
 	}
-	domainResolvers := make(map[string]string)
-	for _, outboundOptions := range options.Outbounds {
-		dialerOptionsWrapper, isDialerOptionsWrapper := outboundOptions.Options.(option.DialerOptionsWrapper)
-		if isDialerOptionsWrapper {
-			domainResolvers[outboundOptions.Tag] = domainResolverServer(dialerOptionsWrapper.TakeDialerOptions())
-		}
-	}
-	for _, endpointOptions := range options.Endpoints {
+	endpointResolvers := make(map[string]string)
+	for i, endpointOptions := range options.Endpoints {
 		dialerOptionsWrapper, isDialerOptionsWrapper := endpointOptions.Options.(option.DialerOptionsWrapper)
 		if isDialerOptionsWrapper {
-			domainResolvers[endpointOptions.Tag] = domainResolverServer(dialerOptionsWrapper.TakeDialerOptions())
+			tag := endpointOptions.Tag
+			if tag == "" {
+				tag = strconv.Itoa(i)
+			}
+			endpointResolvers[tag] = domainResolverServer(dialerOptionsWrapper.TakeDialerOptions())
 		}
 	}
 	for _, inboundOptions := range options.Inbounds {
@@ -70,16 +71,34 @@ func NewReferenceManager(ctx context.Context, logger log.ContextLogger, options 
 	if options.DNS != nil {
 		dnsRules = options.DNS.Rules
 	}
-	return &ReferenceManager{
-		ctx:              ctx,
-		logger:           logger,
-		rules:            rules,
-		dnsRules:         dnsRules,
-		staticOutbounds:  staticOutbounds,
-		staticTransports: staticTransports,
-		domainResolvers:  domainResolvers,
-		pauseManager:     service.FromContext[pause.Manager](ctx),
+	manager := &ReferenceManager{
+		ctx:               ctx,
+		logger:            logger,
+		rules:             rules,
+		dnsRules:          dnsRules,
+		staticOutbounds:   staticOutbounds,
+		staticTransports:  staticTransports,
+		endpointResolvers: endpointResolvers,
+		pauseManager:      service.FromContext[pause.Manager](ctx),
 	}
+	manager.UpdateOutbounds(options.Outbounds)
+	return manager
+}
+
+func (m *ReferenceManager) UpdateOutbounds(outbounds []option.Outbound) {
+	resolvers := make(map[string]string, len(outbounds)+len(m.endpointResolvers))
+	maps.Copy(resolvers, m.endpointResolvers)
+	for i, outbound := range outbounds {
+		options, ok := outbound.Options.(option.DialerOptionsWrapper)
+		if ok {
+			tag := outbound.Tag
+			if tag == "" {
+				tag = strconv.Itoa(i)
+			}
+			resolvers[tag] = domainResolverServer(options.TakeDialerOptions())
+		}
+	}
+	m.domainResolvers.Store(&resolvers)
 }
 
 func domainResolverServer(dialerOptions option.DialerOptions) string {
@@ -160,6 +179,7 @@ func (m *ReferenceManager) update() {
 	certificateProviderManager := service.FromContext[adapter.CertificateProviderManager](m.ctx)
 
 	transportQueue := slices.Clone(m.staticTransports)
+	domainResolvers := *m.domainResolvers.Load()
 	outboundQueue := slices.Clone(m.staticOutbounds)
 	if !collectDNSRuleReferences(m.dnsRules, mode, &outboundQueue, &transportQueue) {
 		defaultTransport := transportManager.Default()
@@ -235,7 +255,7 @@ func (m *ReferenceManager) update() {
 			continue
 		}
 		referencedOutbounds[tag] = true
-		transportQueue = append(transportQueue, m.domainResolvers[tag])
+		transportQueue = append(transportQueue, domainResolvers[tag])
 		outboundReferrer, isOutboundReferrer := outbound.(adapter.Referrer)
 		if isOutboundReferrer {
 			outbounds, dnsServers := outboundReferrer.References()
