@@ -13,9 +13,10 @@ import (
 	"slices"
 	"sync"
 
-	"github.com/sagernet/sing-box/dns"
-	dnsTransport "github.com/sagernet/sing-box/dns/transport"
-	"github.com/sagernet/sing-box/dns/transport/mdns"
+	"github.com/fig0ut/rostra/dns"
+	dnsTransport "github.com/fig0ut/rostra/dns/transport"
+	"github.com/fig0ut/rostra/dns/transport/mdns"
+
 	E "github.com/sagernet/sing/common/exceptions"
 
 	mDNS "github.com/miekg/dns"

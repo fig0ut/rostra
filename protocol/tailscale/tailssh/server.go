@@ -21,9 +21,10 @@ import (
 	"sync"
 	"time"
 
+	"github.com/fig0ut/rostra/adapter"
+	"github.com/fig0ut/rostra/option"
+
 	gliderssh "github.com/sagernet/gliderssh"
-	"github.com/sagernet/sing-box/adapter"
-	"github.com/sagernet/sing-box/option"
 	E "github.com/sagernet/sing/common/exceptions"
 	"github.com/sagernet/sing/common/logger"
 	M "github.com/sagernet/sing/common/metadata"
@@ -156,7 +157,7 @@ func (s *Server) Start() error {
 	fwdHandler := &gliderssh.ForwardedTCPHandler{}
 	unixFwdHandler := &gliderssh.ForwardedUnixHandler{}
 	sshServer := &gliderssh.Server{
-		Version:              "sing-box",
+		Version:              "rostra",
 		ConnCallback:         s.newConn,
 		ServerConfigCallback: s.serverConfig,
 		Handler:              s.handleSession,

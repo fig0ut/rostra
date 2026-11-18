@@ -3,7 +3,7 @@
 package tailssh
 
 import (
-	"github.com/sagernet/sing-box/adapter"
+	"github.com/fig0ut/rostra/adapter"
 )
 
 func (s *Server) lookupUser(username string) (*adapter.PlatformUser, error) {
