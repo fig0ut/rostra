@@ -8865,7 +8865,7 @@ const file_daemon_started_service_proto_rawDesc = "" +
 	"\x12SubscribeVPNStatus\x12\x16.google.protobuf.Empty\x1a\x17.daemon.VPNStatusUpdate\"\x000\x01\x12T\n" +
 	"\x15SubmitVPNAuthResponse\x12!.daemon.VPNAuthResponseSubmission\x1a\x16.google.protobuf.Empty\"\x00\x12R\n" +
 	"\x16CancelVPNAuthChallenge\x12\x1e.daemon.VPNAuthChallengeCancel\x1a\x16.google.protobuf.Empty\"\x00\x12O\n" +
-	"\x16SubscribeNotifications\x12\x16.google.protobuf.Empty\x1a\x19.daemon.NotificationEvent\"\x000\x01B%Z#github.com/sagernet/sing-box/daemonb\x06proto3"
+	"\x16SubscribeNotifications\x12\x16.google.protobuf.Empty\x1a\x19.daemon.NotificationEvent\"\x000\x01B!Z\x1fgithub.com/fig0ut/rostra/daemonb\x06proto3"
 
 var (
 	file_daemon_started_service_proto_rawDescOnce sync.Once

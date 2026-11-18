@@ -7,8 +7,8 @@ import (
 	"os"
 	"strconv"
 
-	"github.com/sagernet/sing-box/adapter"
-	"github.com/sagernet/sing-box/common/osuser"
+	"github.com/fig0ut/rostra/adapter"
+	"github.com/fig0ut/rostra/common/osuser"
 )
 
 func resolveLocalUserNative(_ context.Context, username string) (*adapter.PlatformUser, error) {

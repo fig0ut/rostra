@@ -6,7 +6,8 @@ import (
 	"net/netip"
 	"sync"
 
-	"github.com/sagernet/sing-box/common/interrupt"
+	"github.com/fig0ut/rostra/common/interrupt"
+
 	"github.com/sagernet/sing-tun"
 	"github.com/sagernet/sing/common/buf"
 	E "github.com/sagernet/sing/common/exceptions"

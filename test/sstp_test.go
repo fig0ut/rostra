@@ -11,10 +11,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sagernet/sing-box/adapter"
-	C "github.com/sagernet/sing-box/constant"
-	"github.com/sagernet/sing-box/dns"
-	"github.com/sagernet/sing-box/option"
+	"github.com/fig0ut/rostra/adapter"
+	C "github.com/fig0ut/rostra/constant"
+	"github.com/fig0ut/rostra/dns"
+	"github.com/fig0ut/rostra/option"
+
 	"github.com/sagernet/sing-sstp"
 	"github.com/sagernet/sing/common"
 	"github.com/sagernet/sing/common/json/badjson"

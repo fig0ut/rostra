@@ -16,7 +16,7 @@
       "ts_omit_webclient", "ts_omit_doctor", "ts_omit_capture", "ts_omit_kube",
       "ts_omit_aws", "ts_omit_synology", "ts_omit_bird"
     ],
-    "ldflags": "-X github.com/sagernet/sing-box/constant.Version=${VERSION} -X runtime.godebugDefault=multipathtcp=0,tlssha1=1 -checklinkname=0",
+    "ldflags": "-X github.com/fig0ut/rostra/constant.Version=${VERSION} -X runtime.godebugDefault=multipathtcp=0,tlssha1=1 -checklinkname=0",
     "buildvcs": false,
     "trimpath": true
   },
@@ -70,7 +70,7 @@
       "namespace": "SagerNet",
       "entrypoint": "Libbox",
       "tags_append": [
-        "with_purego", "with_dhcp", "with_acme", "with_ccm", "with_ocm", "with_cloudflared",
+        "with_purego", "with_dhcp", "with_acme", "with_cloudflared",
         "with_external_windivert", "with_external_usbip_drivers", "with_external_wintun"
       ],
       "format": "nuget",

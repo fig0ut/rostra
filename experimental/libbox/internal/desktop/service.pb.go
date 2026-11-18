@@ -5,7 +5,7 @@ import (
 	sync "sync"
 	unsafe "unsafe"
 
-	daemon "github.com/sagernet/sing-box/daemon"
+	daemon "github.com/fig0ut/rostra/daemon"
 
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -1016,7 +1016,7 @@ const file_experimental_libbox_internal_desktop_service_proto_rawDesc = "" +
 	"\fDeleteReport\x12\x1d.libbox.desktop.ReportRequest\x1a\x16.google.protobuf.Empty\x12I\n" +
 	"\x10DeleteAllReports\x12\x1d.libbox.desktop.ReportRequest\x1a\x16.google.protobuf.Empty\x12L\n" +
 	"\x10ManageUSBDevices\x12\x1a.libbox.desktop.USBRequest\x1a\x18.libbox.desktop.USBEvent(\x010\x01\x12\\\n" +
-	"\rInstallUpdate\x12$.libbox.desktop.InstallUpdateRequest\x1a%.libbox.desktop.InstallUpdateResponseBCZAgithub.com/sagernet/sing-box/experimental/libbox/internal/desktopb\x06proto3"
+	"\rInstallUpdate\x12$.libbox.desktop.InstallUpdateRequest\x1a%.libbox.desktop.InstallUpdateResponseB?Z=github.com/fig0ut/rostra/experimental/libbox/internal/desktopb\x06proto3"
 
 var (
 	file_experimental_libbox_internal_desktop_service_proto_rawDescOnce sync.Once

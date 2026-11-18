@@ -5,8 +5,9 @@ import (
 	"errors"
 	"net/netip"
 
-	"github.com/sagernet/sing-box/adapter"
-	"github.com/sagernet/sing-box/experimental/locale"
+	"github.com/fig0ut/rostra/adapter"
+	"github.com/fig0ut/rostra/experimental/locale"
+
 	"github.com/sagernet/sing/common"
 
 	"google.golang.org/grpc"

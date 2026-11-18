@@ -11,14 +11,15 @@ import (
 	"sync"
 	"time"
 
-	"github.com/sagernet/sing-box/adapter"
-	"github.com/sagernet/sing-box/adapter/inbound"
-	"github.com/sagernet/sing-box/common/taskmonitor"
-	C "github.com/sagernet/sing-box/constant"
-	"github.com/sagernet/sing-box/experimental/deprecated"
-	"github.com/sagernet/sing-box/log"
-	"github.com/sagernet/sing-box/option"
-	"github.com/sagernet/sing-box/service/oomkiller"
+	"github.com/fig0ut/rostra/adapter"
+	"github.com/fig0ut/rostra/adapter/inbound"
+	"github.com/fig0ut/rostra/common/taskmonitor"
+	C "github.com/fig0ut/rostra/constant"
+	"github.com/fig0ut/rostra/experimental/deprecated"
+	"github.com/fig0ut/rostra/log"
+	"github.com/fig0ut/rostra/option"
+	"github.com/fig0ut/rostra/service/oomkiller"
+
 	"github.com/sagernet/sing-tun"
 	"github.com/sagernet/sing-tun/gtcpip/header"
 	"github.com/sagernet/sing/common"
@@ -400,7 +401,7 @@ func (t *Inbound) Start(stage adapter.StartStage, scope *adapter.Scope) error {
 					Logger:          t.logger,
 					NetworkMonitor:  t.networkManager.NetworkMonitor(),
 					InterfaceFinder: t.networkManager.InterfaceFinder(),
-					TableName:       "sing-box",
+					TableName:       "rostra",
 					DisableNFTables: t.disableNFTables,
 					RouteAddressSet: routeAddressSetCallback,
 				})

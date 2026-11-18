@@ -5,8 +5,9 @@ import (
 	"strconv"
 	"strings"
 
+	C "github.com/fig0ut/rostra/constant"
+
 	"github.com/sagernet/netlink"
-	C "github.com/sagernet/sing-box/constant"
 	"github.com/sagernet/sing/common/control"
 	E "github.com/sagernet/sing/common/exceptions"
 	M "github.com/sagernet/sing/common/metadata"

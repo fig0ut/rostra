@@ -18,9 +18,10 @@ import (
 	"sync"
 	"time"
 
+	"github.com/fig0ut/rostra/adapter"
+	"github.com/fig0ut/rostra/option"
+
 	gliderssh "github.com/sagernet/gliderssh"
-	"github.com/sagernet/sing-box/adapter"
-	"github.com/sagernet/sing-box/option"
 	"github.com/sagernet/sing-tailscale"
 	tsssh "github.com/sagernet/sing-tailscale/tailssh"
 	E "github.com/sagernet/sing/common/exceptions"
@@ -82,7 +83,7 @@ func New(ctx context.Context, client *tailscale.Client, platformInterface adapte
 	fwdHandler := &gliderssh.ForwardedTCPHandler{}
 	unixFwdHandler := &gliderssh.ForwardedUnixHandler{}
 	sshServer := &gliderssh.Server{
-		Version:              "sing-box",
+		Version:              "rostra",
 		ConnCallback:         s.newConn,
 		ServerConfigCallback: s.serverConfig,
 		Handler:              s.handleSession,

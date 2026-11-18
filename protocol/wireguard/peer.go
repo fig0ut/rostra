@@ -6,9 +6,10 @@ import (
 	"net/netip"
 	"sync"
 
-	"github.com/sagernet/sing-box/adapter"
-	"github.com/sagernet/sing-box/service/oomkiller"
-	"github.com/sagernet/sing-box/transport/device"
+	"github.com/fig0ut/rostra/adapter"
+	"github.com/fig0ut/rostra/service/oomkiller"
+	"github.com/fig0ut/rostra/transport/device"
+
 	"github.com/sagernet/sing-tun"
 	"github.com/sagernet/sing-wireguard"
 	"github.com/sagernet/sing/common/buf"

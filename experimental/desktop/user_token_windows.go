@@ -12,8 +12,9 @@ import (
 	"syscall"
 	"unsafe"
 
-	"github.com/sagernet/sing-box/common/winutil"
-	"github.com/sagernet/sing-box/common/winutil/winenv"
+	"github.com/fig0ut/rostra/common/winutil"
+	"github.com/fig0ut/rostra/common/winutil/winenv"
+
 	"github.com/sagernet/sing/common"
 	E "github.com/sagernet/sing/common/exceptions"
 

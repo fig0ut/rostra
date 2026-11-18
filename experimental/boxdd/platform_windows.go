@@ -3,8 +3,8 @@ package main
 import (
 	"os"
 
-	"github.com/sagernet/sing-box/daemon"
-	"github.com/sagernet/sing-box/experimental/desktop"
+	"github.com/fig0ut/rostra/daemon"
+	"github.com/fig0ut/rostra/experimental/desktop"
 
 	"golang.org/x/sys/windows"
 )

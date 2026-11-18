@@ -3,7 +3,8 @@
 package tailssh
 
 import (
-	"github.com/sagernet/sing-box/adapter"
+	"github.com/fig0ut/rostra/adapter"
+
 	E "github.com/sagernet/sing/common/exceptions"
 )
 
@@ -16,7 +17,7 @@ func CheckServerSupport(platformInterface adapter.PlatformInterface) (string, er
 	}
 	err := platformInterface.CheckPlatformShell()
 	if err != nil {
-		return "running without root, SSH sessions are limited to the sing-box user", nil
+		return "running without root, SSH sessions are limited to the rostra user", nil
 	}
 	return "", nil
 }

@@ -6,7 +6,8 @@ import (
 	"os"
 	"sync"
 
-	"github.com/sagernet/sing-box/experimental/desktop"
+	"github.com/fig0ut/rostra/experimental/desktop"
+
 	E "github.com/sagernet/sing/common/exceptions"
 
 	"golang.org/x/sys/windows"

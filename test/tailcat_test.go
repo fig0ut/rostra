@@ -18,10 +18,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sagernet/sing-box/adapter"
-	C "github.com/sagernet/sing-box/constant"
-	"github.com/sagernet/sing-box/option"
-	"github.com/sagernet/sing-box/protocol/tailscale"
+	"github.com/fig0ut/rostra/adapter"
+	C "github.com/fig0ut/rostra/constant"
+	"github.com/fig0ut/rostra/option"
+	"github.com/fig0ut/rostra/protocol/tailscale"
+
 	"github.com/sagernet/sing-tailscale/derp"
 	"github.com/sagernet/sing-tailscale/key"
 	"github.com/sagernet/sing/common"

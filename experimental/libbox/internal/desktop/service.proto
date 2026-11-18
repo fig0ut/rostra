@@ -1,7 +1,7 @@
 syntax = "proto3";
 
 package libbox.desktop;
-option go_package = "github.com/sagernet/sing-box/experimental/libbox/internal/desktop";
+option go_package = "github.com/fig0ut/rostra/experimental/libbox/internal/desktop";
 
 import "google/protobuf/empty.proto";
 import "google/protobuf/wrappers.proto";

@@ -4,10 +4,11 @@ import (
 	"context"
 	"net"
 
-	"github.com/sagernet/sing-box/adapter"
-	"github.com/sagernet/sing-box/dns"
-	dnsOutbound "github.com/sagernet/sing-box/protocol/dns"
-	R "github.com/sagernet/sing-box/route/rule"
+	"github.com/fig0ut/rostra/adapter"
+	"github.com/fig0ut/rostra/dns"
+	dnsOutbound "github.com/fig0ut/rostra/protocol/dns"
+	R "github.com/fig0ut/rostra/route/rule"
+
 	E "github.com/sagernet/sing/common/exceptions"
 	M "github.com/sagernet/sing/common/metadata"
 	N "github.com/sagernet/sing/common/network"

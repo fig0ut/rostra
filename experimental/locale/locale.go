@@ -5,7 +5,8 @@ import (
 	"strings"
 	"sync/atomic"
 
-	C "github.com/sagernet/sing-box/constant"
+	C "github.com/fig0ut/rostra/constant"
+
 	"github.com/sagernet/sing/common"
 
 	"golang.org/x/text/language"

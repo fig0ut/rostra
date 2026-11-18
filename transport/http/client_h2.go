@@ -6,7 +6,8 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/sagernet/sing-box/transport/http2client"
+	"github.com/fig0ut/rostra/transport/http2client"
+
 	M "github.com/sagernet/sing/common/metadata"
 )
 

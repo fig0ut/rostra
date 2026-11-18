@@ -1,20 +1,41 @@
 name: Bug report
-description: Report a bug in sing-box
+description: Report a Rostra issue
 body:
-  - type: checkboxes
-    attributes:
-      label: AI use
-      description: Issues filed by humans often leave out key details, making bugs harder for us to fix. If you're still writing issues by hand, you're cooked.
-      options:
-        - label: I used AI
-          required: true
-  - type: input
-    attributes:
-      label: AI context
-      description: Include the model name, reasoning effort, and harness name.
   - type: textarea
     attributes:
-      label: Content
-      description: Describe what you observed in as much detail as possible. Leave out your interpretation.
+      label: Operating system and version
+      description: For example, Linux / Windows / macOS and its version.
     validations:
       required: true
+  - type: textarea
+    attributes:
+      label: Installation method
+      description: Source build, Rostra package, Docker, or another method.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Rostra version
+      description: Provide the complete output of rostra version.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Description
+      description: Describe the expected and actual behavior.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Reproduction and minimal configuration
+      description: Provide reproducible steps and a minimal configuration. Remove passwords, keys, and tokens.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Logs
+      description: Include relevant logs with sensitive information removed.
+      render: shell
+    validations:
+      required: false

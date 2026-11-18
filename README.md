@@ -1,12 +1,21 @@
-# sing-box
+# Rostra
 
-The universal proxy platform.
+Rostra is an independently maintained fork of [sing-box](https://github.com/SagerNet/sing-box).
+It is not affiliated with or endorsed by SagerNet.
 
-[![Packaging status](https://repology.org/badge/vertical-allrepos/sing-box.svg)](https://repology.org/project/sing-box/versions)
+## Acknowledgement
+
+[nekohasekai](https://github.com/nekohasekai) created the upstream sing-box project.
 
 ## Documentation
 
-https://sing-box.sagernet.org
+- [Build from source](https://github.com/fig0ut/rostra-docs/blob/main/content/docs/installation/build-from-source.mdx)
+- [Upstream package managers](https://github.com/fig0ut/rostra-docs/blob/main/content/docs/installation/package-manager.mdx)
+- [Migration from sing-box](https://github.com/fig0ut/rostra-docs/blob/main/content/docs/rostra-migration.mdx)
+- [Configuration](https://github.com/fig0ut/rostra-docs/blob/main/content/docs/configuration/index.mdx)
+
+The Go module is `github.com/fig0ut/rostra`.
+Upstream copyright and license notices are retained below.
 
 ## License
 

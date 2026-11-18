@@ -3,7 +3,7 @@ package vpnclient
 import (
 	"context"
 
-	"github.com/sagernet/sing-box/daemon"
+	"github.com/fig0ut/rostra/daemon"
 
 	"google.golang.org/protobuf/types/known/emptypb"
 )

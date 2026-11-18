@@ -19,8 +19,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sagernet/sing-box"
-	"github.com/sagernet/sing-box/adapter"
+	"github.com/fig0ut/rostra"
+	"github.com/fig0ut/rostra/adapter"
+
 	"github.com/sagernet/sing-tun/gtcpip/header"
 	"github.com/sagernet/sing/common/bufio"
 	E "github.com/sagernet/sing/common/exceptions"

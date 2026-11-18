@@ -20,11 +20,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sagernet/sing-box/adapter"
-	boxTLS "github.com/sagernet/sing-box/common/tls"
-	"github.com/sagernet/sing-box/log"
-	"github.com/sagernet/sing-box/option"
-	"github.com/sagernet/sing-box/route"
+	"github.com/fig0ut/rostra/adapter"
+	boxTLS "github.com/fig0ut/rostra/common/tls"
+	"github.com/fig0ut/rostra/log"
+	"github.com/fig0ut/rostra/option"
+	"github.com/fig0ut/rostra/route"
+
 	"github.com/sagernet/sing/common/json/badoption"
 	M "github.com/sagernet/sing/common/metadata"
 	N "github.com/sagernet/sing/common/network"

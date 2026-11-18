@@ -15,17 +15,18 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/sagernet/sing-box/adapter"
-	"github.com/sagernet/sing-box/adapter/endpoint"
-	"github.com/sagernet/sing-box/common/dialer"
-	"github.com/sagernet/sing-box/common/iponly"
-	C "github.com/sagernet/sing-box/constant"
-	"github.com/sagernet/sing-box/dns"
-	"github.com/sagernet/sing-box/log"
-	"github.com/sagernet/sing-box/option"
-	"github.com/sagernet/sing-box/protocol/tailscale/tailssh"
-	"github.com/sagernet/sing-box/service/oomkiller"
-	"github.com/sagernet/sing-box/transport/device"
+	"github.com/fig0ut/rostra/adapter"
+	"github.com/fig0ut/rostra/adapter/endpoint"
+	"github.com/fig0ut/rostra/common/dialer"
+	"github.com/fig0ut/rostra/common/iponly"
+	C "github.com/fig0ut/rostra/constant"
+	"github.com/fig0ut/rostra/dns"
+	"github.com/fig0ut/rostra/log"
+	"github.com/fig0ut/rostra/option"
+	"github.com/fig0ut/rostra/protocol/tailscale/tailssh"
+	"github.com/fig0ut/rostra/service/oomkiller"
+	"github.com/fig0ut/rostra/transport/device"
+
 	"github.com/sagernet/sing-tailscale"
 	"github.com/sagernet/sing-tailscale/certificate"
 	"github.com/sagernet/sing-tailscale/derp"
@@ -176,7 +177,7 @@ func NewEndpoint(ctx context.Context, router adapter.Router, logger log.ContextL
 	}
 	client := tailscale.NewClient(tailscale.Options{
 		Hostname:                   hostname,
-		AppName:                    "sing-box",
+		AppName:                    "rostra",
 		Version:                    C.Version,
 		SystemInterface:            options.SystemInterface,
 		AdvertiseRoutes:            options.AdvertiseRoutes,

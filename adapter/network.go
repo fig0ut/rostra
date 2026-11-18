@@ -8,8 +8,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sagernet/sing-box/common/sourceaddr"
-	C "github.com/sagernet/sing-box/constant"
+	"github.com/fig0ut/rostra/common/sourceaddr"
+	C "github.com/fig0ut/rostra/constant"
+
 	"github.com/sagernet/sing-tun"
 	"github.com/sagernet/sing/common/control"
 )

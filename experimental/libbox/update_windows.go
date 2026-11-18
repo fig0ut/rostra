@@ -4,8 +4,9 @@ import (
 	"context"
 	"os"
 
-	"github.com/sagernet/sing-box/experimental/desktop"
-	rpc "github.com/sagernet/sing-box/experimental/libbox/internal/desktop"
+	"github.com/fig0ut/rostra/experimental/desktop"
+	rpc "github.com/fig0ut/rostra/experimental/libbox/internal/desktop"
+
 	E "github.com/sagernet/sing/common/exceptions"
 )
 

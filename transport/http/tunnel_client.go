@@ -10,7 +10,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/sagernet/sing-box/transport/http2client"
+	"github.com/fig0ut/rostra/transport/http2client"
+
 	"github.com/sagernet/sing/common/buf"
 	"github.com/sagernet/sing/common/bufio"
 	E "github.com/sagernet/sing/common/exceptions"

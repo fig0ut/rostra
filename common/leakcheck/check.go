@@ -9,7 +9,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	C "github.com/sagernet/sing-box/constant"
+	C "github.com/fig0ut/rostra/constant"
 )
 
 const (
@@ -167,9 +167,9 @@ func ignore(stack []byte) bool {
 	_, creator, _ := bytes.Cut(stack, []byte("\ncreated by "))
 	return bytes.HasPrefix(creator, []byte("google.golang.org/grpc")) ||
 		bytes.HasPrefix(creator, []byte("github.com/tailscale/go-winio.")) ||
-		bytes.HasPrefix(creator, []byte("github.com/sagernet/sing-box/daemon.(*StartedService).followInstance ")) ||
-		bytes.HasPrefix(creator, []byte("github.com/sagernet/sing-box/experimental/libbox.(*CommandClient).")) ||
-		bytes.Contains(stack, []byte("\ngithub.com/sagernet/sing-box/common/leakcheck.")) ||
+		bytes.HasPrefix(creator, []byte("github.com/fig0ut/rostra/daemon.(*StartedService).followInstance ")) ||
+		bytes.HasPrefix(creator, []byte("github.com/fig0ut/rostra/experimental/libbox.(*CommandClient).")) ||
+		bytes.Contains(stack, []byte("\ngithub.com/fig0ut/rostra/common/leakcheck.")) ||
 		bytes.Contains(stack, []byte("stack unavailable")) ||
 		bytes.Contains(stack, []byte("\nos/signal.")) ||
 		bytes.Contains(stack, []byte("\nruntime.ensureSigM(")) ||

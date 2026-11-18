@@ -12,9 +12,10 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/sagernet/sing-box/adapter"
-	"github.com/sagernet/sing-box/common/winutil"
-	"github.com/sagernet/sing-box/common/winutil/conpty"
+	"github.com/fig0ut/rostra/adapter"
+	"github.com/fig0ut/rostra/common/winutil"
+	"github.com/fig0ut/rostra/common/winutil/conpty"
+
 	"github.com/sagernet/sing/common"
 	E "github.com/sagernet/sing/common/exceptions"
 

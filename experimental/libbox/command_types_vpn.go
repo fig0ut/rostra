@@ -3,8 +3,9 @@ package libbox
 import (
 	"context"
 
-	"github.com/sagernet/sing-box/daemon"
-	"github.com/sagernet/sing-box/daemon/vpnclient"
+	"github.com/fig0ut/rostra/daemon"
+	"github.com/fig0ut/rostra/daemon/vpnclient"
+
 	"github.com/sagernet/sing/common"
 	E "github.com/sagernet/sing/common/exceptions"
 )

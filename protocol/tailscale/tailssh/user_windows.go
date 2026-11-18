@@ -9,7 +9,7 @@ import (
 	"os/user"
 	"path/filepath"
 
-	"github.com/sagernet/sing-box/adapter"
+	"github.com/fig0ut/rostra/adapter"
 )
 
 func resolveLocalUserNative(_ context.Context, username string) (*adapter.PlatformUser, error) {

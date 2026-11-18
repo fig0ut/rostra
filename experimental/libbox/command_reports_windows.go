@@ -13,10 +13,10 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/sagernet/sing-box/experimental/desktop"
-	rpc "github.com/sagernet/sing-box/experimental/libbox/internal/desktop"
-	"github.com/sagernet/sing-box/service/oomkiller"
-	"github.com/sagernet/sing-box/service/powerreport"
+	"github.com/fig0ut/rostra/experimental/desktop"
+	rpc "github.com/fig0ut/rostra/experimental/libbox/internal/desktop"
+	"github.com/fig0ut/rostra/service/oomkiller"
+	"github.com/fig0ut/rostra/service/powerreport"
 
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"

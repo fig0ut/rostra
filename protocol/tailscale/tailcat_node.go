@@ -6,10 +6,11 @@ import (
 	"context"
 	"net/netip"
 
-	"github.com/sagernet/sing-box/adapter"
-	C "github.com/sagernet/sing-box/constant"
-	"github.com/sagernet/sing-box/service/oomkiller"
-	"github.com/sagernet/sing-box/transport/device"
+	"github.com/fig0ut/rostra/adapter"
+	C "github.com/fig0ut/rostra/constant"
+	"github.com/fig0ut/rostra/service/oomkiller"
+	"github.com/fig0ut/rostra/transport/device"
+
 	"github.com/sagernet/sing-tailscale/tailcat"
 	"github.com/sagernet/sing-tun"
 	"github.com/sagernet/sing/common/buf"

@@ -5,7 +5,7 @@ import (
 	"time"
 	"unsafe"
 
-	"github.com/sagernet/sing-box/common/leakcheck"
+	"github.com/fig0ut/rostra/common/leakcheck"
 )
 
 func TriggerGoPanic() {
