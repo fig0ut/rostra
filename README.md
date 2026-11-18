@@ -9,10 +9,10 @@ It is not affiliated with or endorsed by SagerNet.
 
 ## Documentation
 
-- [Build from source](https://github.com/fig0ut/rostra-docs/blob/main/content/docs/installation/build-from-source.mdx)
-- [Upstream package managers](https://github.com/fig0ut/rostra-docs/blob/main/content/docs/installation/package-manager.mdx)
-- [Migration from sing-box](https://github.com/fig0ut/rostra-docs/blob/main/content/docs/rostra-migration.mdx)
-- [Configuration](https://github.com/fig0ut/rostra-docs/blob/main/content/docs/configuration/index.mdx)
+- [Build from source](https://github.com/fig0ut/rostra-docs/blob/dev/reality-hardening/content/docs/installation/build-from-source.mdx)
+- [Upstream package managers](https://github.com/fig0ut/rostra-docs/blob/dev/reality-hardening/content/docs/installation/package-manager.mdx)
+- [Migration from sing-box](https://github.com/fig0ut/rostra-docs/blob/dev/reality-hardening/content/docs/rostra-migration.mdx)
+- [Configuration](https://github.com/fig0ut/rostra-docs/blob/dev/reality-hardening/content/docs/configuration/index.mdx)
 
 The Go module is `github.com/fig0ut/rostra`.
 Upstream copyright and license notices are retained below.
