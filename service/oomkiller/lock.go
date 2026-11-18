@@ -3,7 +3,7 @@ package oomkiller
 import (
 	"os"
 
-	"github.com/sagernet/sing-box/common/filelock"
+	"github.com/fig0ut/rostra/common/filelock"
 )
 
 func lockDraft(path string) (*os.File, error) {

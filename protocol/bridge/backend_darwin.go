@@ -8,8 +8,9 @@ import (
 	"sync"
 	"syscall"
 
-	"github.com/sagernet/sing-box/adapter"
-	"github.com/sagernet/sing-box/option"
+	"github.com/fig0ut/rostra/adapter"
+	"github.com/fig0ut/rostra/option"
+
 	"github.com/sagernet/sing-tun"
 	"github.com/sagernet/sing/common/buf"
 	E "github.com/sagernet/sing/common/exceptions"
@@ -107,7 +108,7 @@ func (b *backendDarwin) start(scope *adapter.Scope) error {
 	if err != nil {
 		return E.Cause(err, "query bridge tun name")
 	}
-	b.anchorName = "com.apple/sing-box-" + b.tunName
+	b.anchorName = "com.apple/rostra-" + b.tunName
 	b.tunInterface = tunInterface
 	err = tunInterface.Start()
 	if err != nil {

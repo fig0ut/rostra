@@ -7,7 +7,8 @@ import (
 	"os"
 	"path/filepath"
 
-	rpc "github.com/sagernet/sing-box/experimental/libbox/internal/desktop"
+	rpc "github.com/fig0ut/rostra/experimental/libbox/internal/desktop"
+
 	"github.com/sagernet/sing/service/filemanager"
 
 	"google.golang.org/grpc/codes"

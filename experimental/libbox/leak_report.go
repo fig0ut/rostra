@@ -9,8 +9,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/sagernet/sing-box/common/leakcheck"
-	"github.com/sagernet/sing-box/log"
+	"github.com/fig0ut/rostra/common/leakcheck"
+	"github.com/fig0ut/rostra/log"
+
 	"github.com/sagernet/sing/common/byteformats"
 	E "github.com/sagernet/sing/common/exceptions"
 	"github.com/sagernet/sing/common/memory"

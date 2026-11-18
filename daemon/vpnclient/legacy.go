@@ -5,9 +5,10 @@ import (
 	"slices"
 	"strings"
 
-	C "github.com/sagernet/sing-box/constant"
-	"github.com/sagernet/sing-box/daemon"
-	"github.com/sagernet/sing-box/experimental/locale"
+	C "github.com/fig0ut/rostra/constant"
+	"github.com/fig0ut/rostra/daemon"
+	"github.com/fig0ut/rostra/experimental/locale"
+
 	"github.com/sagernet/sing/common"
 	E "github.com/sagernet/sing/common/exceptions"
 

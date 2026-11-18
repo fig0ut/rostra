@@ -10,9 +10,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/sagernet/sing-box/adapter"
-	"github.com/sagernet/sing-box/daemon"
-	rpc "github.com/sagernet/sing-box/experimental/libbox/internal/desktop"
+	"github.com/fig0ut/rostra/adapter"
+	"github.com/fig0ut/rostra/daemon"
+	rpc "github.com/fig0ut/rostra/experimental/libbox/internal/desktop"
+
 	"github.com/sagernet/sing-usbip"
 	"github.com/sagernet/sing/common"
 	E "github.com/sagernet/sing/common/exceptions"

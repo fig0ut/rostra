@@ -5,7 +5,7 @@ package tailssh
 import (
 	"path/filepath"
 
-	"github.com/sagernet/sing-box/adapter"
+	"github.com/fig0ut/rostra/adapter"
 )
 
 func selectShellBackend(platformInterface adapter.PlatformInterface) shellBackend {

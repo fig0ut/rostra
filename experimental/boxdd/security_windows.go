@@ -14,7 +14,8 @@ import (
 	"unicode/utf16"
 	"unsafe"
 
-	"github.com/sagernet/sing-box/experimental/desktop"
+	"github.com/fig0ut/rostra/experimental/desktop"
+
 	E "github.com/sagernet/sing/common/exceptions"
 
 	"github.com/tailscale/go-winio"

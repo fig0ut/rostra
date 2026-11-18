@@ -9,11 +9,12 @@ import (
 	"sync"
 	"syscall"
 
+	"github.com/fig0ut/rostra/adapter"
+	"github.com/fig0ut/rostra/common/listener"
+	C "github.com/fig0ut/rostra/constant"
+	"github.com/fig0ut/rostra/option"
+
 	"github.com/sagernet/netlink"
-	"github.com/sagernet/sing-box/adapter"
-	"github.com/sagernet/sing-box/common/listener"
-	C "github.com/sagernet/sing-box/constant"
-	"github.com/sagernet/sing-box/option"
 	"github.com/sagernet/sing-tun"
 	"github.com/sagernet/sing/common/control"
 	E "github.com/sagernet/sing/common/exceptions"
@@ -163,7 +164,7 @@ func (m *Manager) InterfaceFinder(nameOrPath string) (control.InterfaceFinder, t
 
 func (m *Manager) startNamespace(namespace option.NetworkNamespace, scope *adapter.Scope) error {
 	if len(m.holderArgs) == 0 {
-		return E.New("unshare network namespace is only supported in `sing-box run`")
+		return E.New("unshare network namespace is only supported in `rostra run`")
 	}
 	created, err := m.startHolder(namespace.UnshareOptions.PidFile)
 	if err != nil {

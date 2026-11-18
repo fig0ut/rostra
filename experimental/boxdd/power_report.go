@@ -8,7 +8,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/sagernet/sing-box/experimental/desktop"
+	"github.com/fig0ut/rostra/experimental/desktop"
 
 	"google.golang.org/protobuf/types/known/emptypb"
 )

@@ -13,7 +13,8 @@ import (
 	"sync"
 	"unsafe"
 
-	"github.com/sagernet/sing-box/experimental/desktop"
+	"github.com/fig0ut/rostra/experimental/desktop"
+
 	E "github.com/sagernet/sing/common/exceptions"
 
 	winioProcess "github.com/tailscale/go-winio/pkg/process"

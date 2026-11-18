@@ -5,7 +5,8 @@ import (
 	"io"
 	"slices"
 
-	"github.com/sagernet/sing-box/daemon"
+	"github.com/fig0ut/rostra/daemon"
+
 	E "github.com/sagernet/sing/common/exceptions"
 )
 

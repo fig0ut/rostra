@@ -18,11 +18,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sagernet/sing-box/common/tlsfragment"
-	"github.com/sagernet/sing-box/common/windivert"
-	"github.com/sagernet/sing-box/common/winmutex"
-	C "github.com/sagernet/sing-box/constant"
-	"github.com/sagernet/sing-box/option"
+	"github.com/fig0ut/rostra/common/tlsfragment"
+	"github.com/fig0ut/rostra/common/windivert"
+	"github.com/fig0ut/rostra/common/winmutex"
+	C "github.com/fig0ut/rostra/constant"
+	"github.com/fig0ut/rostra/option"
+
 	E "github.com/sagernet/sing/common/exceptions"
 	M "github.com/sagernet/sing/common/metadata"
 

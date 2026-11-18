@@ -15,16 +15,17 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/sagernet/sing-box/adapter"
-	"github.com/sagernet/sing-box/adapter/endpoint"
-	"github.com/sagernet/sing-box/common/clientcert"
-	"github.com/sagernet/sing-box/common/dialer"
-	"github.com/sagernet/sing-box/common/iponly"
-	C "github.com/sagernet/sing-box/constant"
-	"github.com/sagernet/sing-box/log"
-	"github.com/sagernet/sing-box/option"
-	"github.com/sagernet/sing-box/service/oomkiller"
-	"github.com/sagernet/sing-box/transport/device"
+	"github.com/fig0ut/rostra/adapter"
+	"github.com/fig0ut/rostra/adapter/endpoint"
+	"github.com/fig0ut/rostra/common/clientcert"
+	"github.com/fig0ut/rostra/common/dialer"
+	"github.com/fig0ut/rostra/common/iponly"
+	C "github.com/fig0ut/rostra/constant"
+	"github.com/fig0ut/rostra/log"
+	"github.com/fig0ut/rostra/option"
+	"github.com/fig0ut/rostra/service/oomkiller"
+	"github.com/fig0ut/rostra/transport/device"
+
 	"github.com/sagernet/sing-netbird"
 	"github.com/sagernet/sing-netbird/control"
 	"github.com/sagernet/sing-netbird/key"
@@ -162,7 +163,7 @@ func NewEndpoint(ctx context.Context, router adapter.Router, logger log.ContextL
 
 	client := netbird.NewClient(netbird.Options{
 		Hostname:        hostname,
-		AppName:         "sing-box",
+		AppName:         "rostra",
 		AppVersion:      C.Version,
 		SystemInterface: options.System,
 		StateDirectory:  stateDirectory,
