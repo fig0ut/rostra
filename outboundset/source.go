@@ -185,6 +185,10 @@ func (l *loader) bootstrapOptions() option.Options {
 			clone := *group
 			clone.Outbounds, clone.OutboundSet = expandReferences(group.Outbounds, group.OutboundSet, l.loaded)
 			result.Outbounds[i].Options = &clone
+		case *option.LoadBalanceOutboundOptions:
+			clone := *group
+			clone.Outbounds, clone.OutboundSet = expandReferences(group.Outbounds, group.OutboundSet, l.loaded)
+			result.Outbounds[i].Options = &clone
 		}
 	}
 	for _, set := range result.OutboundSet {
