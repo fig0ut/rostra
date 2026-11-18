@@ -152,9 +152,12 @@ func (e *RealityClientConfig) ClientHandshake(ctx context.Context, conn net.Conn
 	if err != nil {
 		return nil, err
 	}
+	e.uClient.access.RLock()
 	uConfig := e.uClient.config.Clone()
+	serverName := e.uClient.serverName
+	e.uClient.access.RUnlock()
 	verifier := &realityVerifier{
-		serverName:    e.uClient.ServerName(),
+		serverName:    serverName,
 		roots:         uConfig.RootCAs,
 		time:          uConfig.Time,
 		mldsa65Verify: e.mldsa65Verify,
