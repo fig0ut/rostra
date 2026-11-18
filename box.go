@@ -3,6 +3,7 @@ package box
 import (
 	"context"
 	"io"
+	"net/http"
 	"time"
 
 	"github.com/sagernet/sing-box/adapter"
@@ -28,6 +29,7 @@ import (
 	"github.com/sagernet/sing-box/experimental/deprecated"
 	"github.com/sagernet/sing-box/log"
 	"github.com/sagernet/sing-box/option"
+	"github.com/sagernet/sing-box/outboundset"
 	"github.com/sagernet/sing-box/protocol/direct"
 	"github.com/sagernet/sing-box/route"
 	"github.com/sagernet/sing/common"
@@ -57,6 +59,7 @@ type Box struct {
 	router              *route.Router
 	referenceManager    *route.ReferenceManager
 	httpClientService   adapter.LifecycleService
+	outboundSets        *outboundset.Manager
 	internalService     []adapter.LifecycleService
 	ntpService          *ntp.Service
 	scope               *adapter.Scope
@@ -184,6 +187,31 @@ func New(options Options) (*Box, error) {
 		return nil, E.Cause(err, "create log factory")
 	}
 	service.MustRegister[log.Factory](ctx, logFactory)
+	outboundSets, err := outboundset.PrepareWithDownloader(ctx, logFactory.NewLogger("outbound-set"), options.Options, func(downloadContext context.Context, url string, client option.HTTPClientOptions, bootstrapOptions option.Options) ([]byte, error) {
+		// Keep Box construction here to avoid an outboundset -> box import cycle.
+		instance, err := New(Options{Context: service.ExtendContext(downloadContext), Options: bootstrapOptions})
+		if err != nil {
+			return nil, E.Cause(err, "create outbound-set bootstrap")
+		}
+		defer instance.Close()
+		if err = instance.PreStart(); err != nil {
+			return nil, E.Cause(err, "start outbound-set bootstrap")
+		}
+		clients := service.FromContext[adapter.HTTPClientManager](instance.scope.Context())
+		transport, err := clients.ResolveTransport(instance.scope.Context(), instance.logger, client)
+		if err != nil {
+			return nil, err
+		}
+		defer transport.CloseIdleConnections()
+		return outboundset.Download(downloadContext, &http.Client{Transport: transport, Timeout: 30 * time.Second}, url)
+	})
+	if err != nil {
+		logFactory.Close()
+		return nil, E.Cause(err, "initialize outbound sets")
+	}
+
+	setOptions := options.OutboundSet
+	options.Options = outboundSets.Options
 
 	var internalServices []adapter.LifecycleService
 	routeOptions := common.PtrValueOrDefault(options.Route)
@@ -238,6 +266,14 @@ func New(options Options) (*Box, error) {
 		err = outboundManager.BindReference(detour, nil)
 		if err != nil {
 			return nil, err
+		}
+	}
+	for _, set := range setOptions {
+		if client := set.RemoteOptions.HTTPClient; client != nil {
+			err = outboundManager.BindReference(client.Detour, nil)
+			if err != nil {
+				return nil, E.Cause(err, "outbound-set[", set.Tag, "]: http_client")
+			}
 		}
 	}
 	for _, client := range options.HTTPClients {
@@ -459,6 +495,9 @@ func New(options Options) (*Box, error) {
 		})
 		timeService.TimeService = ntpService
 	}
+	outboundSetManager := outboundSets.Attach(ctx, outboundManager, outboundRegistry, router, func(updated option.Options) {
+		referenceManager.UpdateOutbounds(updated.Outbounds)
+	})
 	err = outboundManager.Initialize(func() (adapter.Outbound, error) {
 		return direct.NewOutbound(
 			ctx,
@@ -469,6 +508,9 @@ func New(options Options) (*Box, error) {
 		)
 	})
 	if err != nil {
+		return nil, err
+	}
+	if err = outboundSets.ValidateDefaults(outboundManager); err != nil {
 		return nil, err
 	}
 	err = dnsTransportManager.Initialize(func() (adapter.DNSTransport, error) {
@@ -491,6 +533,7 @@ func New(options Options) (*Box, error) {
 	if err != nil {
 		return nil, E.Cause(err, "initialize router")
 	}
+	outboundSets.SaveCache()
 	return &Box{
 		network:             networkManager,
 		endpoint:            endpointManager,
@@ -504,6 +547,7 @@ func New(options Options) (*Box, error) {
 		router:              router,
 		referenceManager:    referenceManager,
 		httpClientService:   httpClientService,
+		outboundSets:        outboundSetManager,
 		createdAt:           createdAt,
 		debugOptions:        debugOptions,
 		logFactory:          logFactory,
@@ -608,6 +652,11 @@ func (s *Box) preStart() error {
 	if err != nil {
 		return err
 	}
+	if s.outboundSets != nil {
+		if err = s.outboundSets.Initialize(); err != nil {
+			return err
+		}
+	}
 	return nil
 }
 
@@ -675,6 +724,9 @@ func (s *Box) start() error {
 	if err != nil {
 		return err
 	}
+	if s.outboundSets != nil {
+		s.outboundSets.Start()
+	}
 	return nil
 }
 
@@ -683,7 +735,12 @@ func (s *Box) Close() error {
 		stop := check.WatchClose()
 		defer stop()
 	}
-	return s.scope.Close()
+	// Stop refreshes and release proxy scopes before tearing down their services.
+	var err error
+	if s.outboundSets != nil {
+		err = s.outboundSets.Close()
+	}
+	return E.Errors(err, s.scope.Close())
 }
 
 func (s *Box) Network() adapter.NetworkManager {
