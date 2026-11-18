@@ -3,7 +3,6 @@
 package tls
 
 import (
-	"bytes"
 	"context"
 	"crypto/aes"
 	"crypto/cipher"
@@ -22,10 +21,8 @@ import (
 	mRand "math/rand"
 	"net"
 	"net/http"
-	"reflect"
 	"strings"
 	"time"
-	"unsafe"
 
 	C "github.com/sagernet/sing-box/constant"
 	"github.com/sagernet/sing-box/option"
@@ -73,12 +70,12 @@ func newRealityClient(ctx context.Context, logger logger.ContextLogger, serverAd
 		return nil, E.New("invalid public_key")
 	}
 	var shortID [8]byte
-	decodedLen, err := hex.Decode(shortID[:], []byte(options.Reality.ShortID))
+	if len(options.Reality.ShortID) > hex.EncodedLen(len(shortID)) {
+		return nil, E.New("invalid short_id: maximum length is 16 hex characters")
+	}
+	_, err = hex.Decode(shortID[:], []byte(options.Reality.ShortID))
 	if err != nil {
 		return nil, E.Cause(err, "decode short_id")
-	}
-	if decodedLen > 8 {
-		return nil, E.New("invalid short_id")
 	}
 
 	var config Config = &RealityClientConfig{ctx, uClient.(*UTLSClientConfig), publicKey, shortID}
@@ -134,22 +131,15 @@ func (e *RealityClientConfig) ClientHandshake(ctx context.Context, conn net.Conn
 		return nil, err
 	}
 	uConfig := e.uClient.config.Clone()
-	var nowTime time.Time
-	if uConfig.Time != nil {
-		nowTime = uConfig.Time()
-	} else {
-		nowTime = time.Now()
-	}
 	verifier := &realityVerifier{
-		serverName:  e.uClient.ServerName(),
-		rootCAs:     uConfig.RootCAs,
-		currentTime: nowTime,
+		serverName: e.uClient.ServerName(),
+		roots:      uConfig.RootCAs,
+		time:       uConfig.Time,
 	}
 	uConfig.InsecureSkipVerify = true
 	uConfig.SessionTicketsDisabled = true
 	uConfig.VerifyPeerCertificate = verifier.VerifyPeerCertificate
 	uConn := utls.UClient(conn, uConfig, e.uClient.id)
-	verifier.UConn = uConn
 	err = uConn.BuildHandshakeState()
 	if err != nil {
 		return nil, err
@@ -158,6 +148,13 @@ func (e *RealityClientConfig) ClientHandshake(ctx context.Context, conn net.Conn
 	hello := uConn.HandshakeState.Hello
 	hello.SessionId = make([]byte, 32)
 	copy(hello.Raw[39:], hello.SessionId)
+
+	var nowTime time.Time
+	if uConfig.Time != nil {
+		nowTime = uConfig.Time()
+	} else {
+		nowTime = time.Now()
+	}
 
 	hello.SessionId[0] = 1
 	hello.SessionId[1] = 8
@@ -176,6 +173,9 @@ func (e *RealityClientConfig) ClientHandshake(ctx context.Context, conn net.Conn
 		return nil, E.New("nil KeyShareKeys")
 	}
 	ecdheKey := keyShareKeys.Ecdhe
+	if ecdheKey == nil {
+		ecdheKey = keyShareKeys.MlkemEcdhe
+	}
 	if ecdheKey == nil {
 		return nil, E.New("nil ecdheKey")
 	}
@@ -197,7 +197,6 @@ func (e *RealityClientConfig) ClientHandshake(ctx context.Context, conn net.Conn
 	copy(hello.Raw[39:], hello.SessionId)
 	if debug.Enabled {
 		fmt.Printf("REALITY hello.sessionId: %v\n", hello.SessionId)
-		fmt.Printf("REALITY uConn.AuthKey: %v\n", authKey)
 	}
 
 	err = uConn.HandshakeContext(ctx)
@@ -211,7 +210,7 @@ func (e *RealityClientConfig) ClientHandshake(ctx context.Context, conn net.Conn
 
 	clientConn := &realityClientConnWrapper{uConn}
 	if !verifier.verified {
-		go realityClientFallback(e.ctx, e.HandshakeTimeout(), clientConn, e.uClient.ServerName(), e.uClient.id)
+		go realityClientFallback(e.ctx, e.HandshakeTimeout(), clientConn, verifier.serverName, e.uClient.id)
 		return nil, errRealityVerificationFailed
 	}
 
@@ -219,15 +218,17 @@ func (e *RealityClientConfig) ClientHandshake(ctx context.Context, conn net.Conn
 }
 
 func realityClientFallback(ctx context.Context, timeout time.Duration, uConn Conn, serverName string, fingerprint utls.ClientHelloID) {
-	if timeout > 0 {
-		var cancel context.CancelFunc
-		ctx, cancel = context.WithTimeout(ctx, timeout)
-		defer cancel()
-	}
 	defer uConn.Close()
-	stop := context.AfterFunc(ctx, func() {
-		uConn.Close()
-	})
+	if timeout <= 0 {
+		timeout = C.TCPTimeout
+	}
+	ctx, cancel := context.WithTimeout(ctx, timeout)
+	defer cancel()
+	deadline, _ := ctx.Deadline()
+	if err := uConn.SetDeadline(deadline); err != nil {
+		return
+	}
+	stop := context.AfterFunc(ctx, func() { uConn.Close() })
 	defer stop()
 	serverAddress := M.ParseSocksaddrHostPort(serverName, 443)
 	host := serverAddress.AddrString()
@@ -276,30 +277,40 @@ func (e *RealityClientConfig) Clone() Config {
 }
 
 type realityVerifier struct {
-	*utls.UConn
-	serverName  string
-	rootCAs     *x509.CertPool
-	currentTime time.Time
-	authKey     []byte
-	verified    bool
+	serverName string
+	roots      *x509.CertPool
+	time       func() time.Time
+	authKey    []byte
+	verified   bool
 }
 
 func (c *realityVerifier) VerifyPeerCertificate(rawCerts [][]byte, verifiedChains [][]*x509.Certificate) error {
-	p, _ := reflect.TypeFor[utls.Conn]().FieldByName("peerCertificates")
-	certs := *(*([]*x509.Certificate))(unsafe.Add(unsafe.Pointer(c.Conn), p.Offset))
+	if len(rawCerts) == 0 {
+		return E.New("reality: missing peer certificate")
+	}
+	certs := make([]*x509.Certificate, len(rawCerts))
+	for i, raw := range rawCerts {
+		cert, err := x509.ParseCertificate(raw)
+		if err != nil {
+			return err
+		}
+		certs[i] = cert
+	}
 	if pub, ok := certs[0].PublicKey.(ed25519.PublicKey); ok {
 		h := hmac.New(sha512.New, c.authKey)
 		h.Write(pub)
-		if bytes.Equal(h.Sum(nil), certs[0].Signature) {
+		if hmac.Equal(h.Sum(nil), certs[0].Signature) {
 			c.verified = true
 			return nil
 		}
 	}
 	opts := x509.VerifyOptions{
-		Roots:         c.rootCAs,
-		CurrentTime:   c.currentTime,
 		DNSName:       c.serverName,
+		Roots:         c.roots,
 		Intermediates: x509.NewCertPool(),
+	}
+	if c.time != nil {
+		opts.CurrentTime = c.time()
 	}
 	for _, cert := range certs[1:] {
 		opts.Intermediates.AddCert(cert)
