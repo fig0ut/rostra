@@ -10160,6 +10160,9 @@
               "type": "string",
               "x-tag-reference": "inbound"
             },
+            "decryption": {
+              "type": "string"
+            },
             "users": {
               "type": "array",
               "items": {
@@ -16090,6 +16093,9 @@
               "maximum": 65535
             },
             "uuid": {
+              "type": "string"
+            },
+            "encryption": {
               "type": "string"
             },
             "flow": {
