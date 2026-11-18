@@ -7,11 +7,12 @@ import (
 	"net/url"
 	"time"
 
-	"github.com/sagernet/sing-box/adapter"
-	"github.com/sagernet/sing-box/common/badhttp"
-	"github.com/sagernet/sing-box/common/tls"
-	"github.com/sagernet/sing-box/option"
-	"github.com/sagernet/sing-box/transport/http2client"
+	"github.com/fig0ut/rostra/adapter"
+	"github.com/fig0ut/rostra/common/badhttp"
+	"github.com/fig0ut/rostra/common/tls"
+	"github.com/fig0ut/rostra/option"
+	"github.com/fig0ut/rostra/transport/http2client"
+
 	"github.com/sagernet/sing/common"
 	M "github.com/sagernet/sing/common/metadata"
 	N "github.com/sagernet/sing/common/network"

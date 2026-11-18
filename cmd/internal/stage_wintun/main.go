@@ -3,8 +3,8 @@ package main
 import (
 	"os"
 
-	"github.com/sagernet/sing-box/cmd/internal/build_shared"
-	"github.com/sagernet/sing-box/log"
+	"github.com/fig0ut/rostra/cmd/internal/build_shared"
+	"github.com/fig0ut/rostra/log"
 )
 
 func main() {

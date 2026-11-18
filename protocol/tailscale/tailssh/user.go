@@ -6,7 +6,8 @@ import (
 	"errors"
 	"os/user"
 
-	"github.com/sagernet/sing-box/adapter"
+	"github.com/fig0ut/rostra/adapter"
+
 	tsssh "github.com/sagernet/sing-tailscale/tailssh"
 	E "github.com/sagernet/sing/common/exceptions"
 )

@@ -7,7 +7,8 @@ import (
 	"net/netip"
 	"strings"
 
-	"github.com/sagernet/sing-box/adapter"
+	"github.com/fig0ut/rostra/adapter"
+
 	"github.com/sagernet/sing-netbird"
 	"github.com/sagernet/sing-netbird/control"
 	"github.com/sagernet/sing-netbird/key"

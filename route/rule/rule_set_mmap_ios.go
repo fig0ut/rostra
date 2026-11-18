@@ -6,8 +6,9 @@ import (
 	"context"
 	"io"
 
-	"github.com/sagernet/sing-box/common/srs"
-	"github.com/sagernet/sing-box/option"
+	"github.com/fig0ut/rostra/common/srs"
+	"github.com/fig0ut/rostra/option"
+
 	E "github.com/sagernet/sing/common/exceptions"
 	"github.com/sagernet/sing/common/logger"
 	"github.com/sagernet/sing/service/filemanager"

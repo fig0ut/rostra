@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/sagernet/sing-box/option"
+	"github.com/fig0ut/rostra/option"
 )
 
 func newHTTP2Config(options option.HTTP2Options) *http.HTTP2Config {

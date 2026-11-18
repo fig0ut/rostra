@@ -8,7 +8,8 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/sagernet/sing-box/experimental/locale"
+	"github.com/fig0ut/rostra/experimental/locale"
+
 	"github.com/sagernet/sing-tailscale"
 	"github.com/sagernet/sing-tailscale/taildrop"
 	E "github.com/sagernet/sing/common/exceptions"

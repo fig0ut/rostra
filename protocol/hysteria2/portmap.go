@@ -5,8 +5,9 @@ import (
 	"slices"
 	"time"
 
-	"github.com/sagernet/sing-box/common/dialer"
-	"github.com/sagernet/sing-box/option"
+	"github.com/fig0ut/rostra/common/dialer"
+	"github.com/fig0ut/rostra/option"
+
 	"github.com/sagernet/sing-quic/hysteria2/realm"
 	"github.com/sagernet/sing/common"
 	"github.com/sagernet/sing/common/control"

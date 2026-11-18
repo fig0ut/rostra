@@ -5,7 +5,7 @@ package main
 import (
 	"context"
 
-	"github.com/sagernet/sing-box/experimental/desktop"
+	"github.com/fig0ut/rostra/experimental/desktop"
 )
 
 func registerSecurityPolicy(ctx context.Context, daemon *Daemon) {

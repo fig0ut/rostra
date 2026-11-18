@@ -8,9 +8,10 @@ import (
 	"net/http"
 	"time"
 
+	"github.com/fig0ut/rostra/common/tls"
+
 	"github.com/sagernet/quic-go"
 	"github.com/sagernet/quic-go/http3"
-	"github.com/sagernet/sing-box/common/tls"
 	congestion_meta2 "github.com/sagernet/sing-quic/congestion_meta2"
 )
 

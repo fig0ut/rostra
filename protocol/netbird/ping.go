@@ -6,8 +6,9 @@ import (
 	"context"
 	"time"
 
-	"github.com/sagernet/sing-box/adapter"
-	"github.com/sagernet/sing-box/adapter/endpoint"
+	"github.com/fig0ut/rostra/adapter"
+	"github.com/fig0ut/rostra/adapter/endpoint"
+
 	"github.com/sagernet/sing-netbird"
 	"github.com/sagernet/sing-netbird/key"
 	E "github.com/sagernet/sing/common/exceptions"

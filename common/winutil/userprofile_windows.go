@@ -8,7 +8,7 @@ import (
 	"strings"
 	"unsafe"
 
-	"github.com/sagernet/sing-box/common/winutil/winenv"
+	"github.com/fig0ut/rostra/common/winutil/winenv"
 
 	"golang.org/x/sys/windows"
 	"golang.org/x/sys/windows/registry"
